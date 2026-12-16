@@ -1,0 +1,11 @@
+Calculadora clínica gratuita, libre de anuncios y 100% offline para profesionales y estudiantes de salud que evalúan pacientes pluripatológicos mediante el Índice PROFUND.
+
+Funciones principales:
+• Cálculo inmediato de las 9 variables del Índice PROFUND (0 a 30 puntos) con definiciones operativas integradas.
+• Estratificación de riesgo diferenciada por ámbito: Alta hospitalaria (12 meses) y Atención Primaria (24 meses).
+• Filtro previo opcional de categorías clínicas de Pluripatología (A–H de Ollero-Baturone).
+• Minicalculadora integrada del Índice de Barthel (umbral menor a 60 puntos).
+• Copiado de resumen clínico anónimo para historia clínica sin almacenar datos del paciente.
+• Accesibilidad nativa: compatible con TalkBack, alto contraste claro/oscuro y texto escalable al 200%.
+
+Aviso clínico: herramienta de referencia basada en Bernabeu-Wittel et al. (Eur J Intern Med, 2011). No diagnostica ni reemplaza el juicio clínico individualizado.

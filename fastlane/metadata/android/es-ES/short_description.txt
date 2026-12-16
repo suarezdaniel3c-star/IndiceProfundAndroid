@@ -1,0 +1,1 @@
+Calculadora clínica accesible y offline del Índice PROFUND y Barthel.

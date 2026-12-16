@@ -1,0 +1,5 @@
+Lanzamiento inicial (v1.0.0):
+• Calculadora completa del Índice PROFUND (alta hospitalaria y atención primaria).
+• Filtro previo opcional de Pluripatología A–H.
+• Minicalculadora integrada del Índice de Barthel.
+• Accesibilidad para TalkBack y resumen clínico anónimo.
