@@ -36,8 +36,34 @@ jobs:
       - name: Compilar APK de prueba (debug)
         run: gradle assembleDebug
 
-      - name: Compilar APK y AAB release (sin firma)
+      - name: Preparar firma release (opcional vía GitHub Secrets)
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            KEYSTORE_FILE="${RUNNER_TEMP}/upload-keystore.jks"
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > "$KEYSTORE_FILE"
+            echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
+            echo "ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+            echo "Firma release activada mediante GitHub Secrets." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "Compilación release sin firma (agrega los Secrets de firma para generar el AAB firmado de Play Store)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Compilar APK y AAB release
         run: gradle assembleRelease bundleRelease
+
+      - name: Limpiar keystore temporal
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/upload-keystore.jks"
 
       - name: Subir APK Debug como artefacto descargable
         uses: actions/upload-artifact@v4
@@ -45,16 +71,16 @@ jobs:
           name: IndiceProfund-debug-apk
           path: app/build/outputs/apk/debug/*.apk
 
-      - name: Subir APK Release (sin firma) como artefacto descargable
+      - name: Subir APK Release como artefacto descargable
         uses: actions/upload-artifact@v4
         with:
-          name: IndiceProfund-release-unsigned-apk
+          name: IndiceProfund-release-apk
           path: app/build/outputs/apk/release/*.apk
 
-      - name: Subir AAB Release (sin firma) como artefacto descargable
+      - name: Subir AAB Release como artefacto descargable
         uses: actions/upload-artifact@v4
         with:
-          name: IndiceProfund-release-unsigned-aab
+          name: IndiceProfund-release-aab
           path: app/build/outputs/bundle/release/*.aab
 
       - name: Subir reportes de pruebas y Lint
