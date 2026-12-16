@@ -22,19 +22,23 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.profund.calculator.domain.CareSetting
+import com.profund.calculator.domain.ProfundCalculator
 import com.profund.calculator.domain.ProfundResult
 import com.profund.calculator.domain.RiskLevel
 import com.profund.calculator.ui.theme.riskColorsFor
@@ -54,8 +58,9 @@ fun ResultCard(
     }
 
     val liveSummaryDescription =
-        "Puntaje PROFUND: ${result.totalScore} de 30 puntos. " +
-            "${result.riskLevel.label}. ${result.setting.horizonLabel}: ${result.estimatedMortality}."
+        "Puntaje PROFUND: ${result.totalScore} de ${ProfundCalculator.MAX_SCORE} puntos. " +
+            "${result.riskLevel.label} (${result.riskLevel.scoreRangeLabel}). " +
+            "${result.setting.horizonLabel}: ${result.estimatedMortality}."
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -92,7 +97,7 @@ fun ResultCard(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = result.riskLevel.label,
+                            text = "${result.riskLevel.label} (${result.riskLevel.scoreRangeLabel})",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
@@ -112,11 +117,26 @@ fun ResultCard(
                         fontWeight = FontWeight.ExtraBold
                     )
                     Text(
-                        text = "de 30 pts",
+                        text = "de ${ProfundCalculator.MAX_SCORE} pts",
                         style = MaterialTheme.typography.labelMedium
                     )
                 }
             }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            LinearProgressIndicator(
+                progress = {
+                    (result.totalScore.toFloat() / ProfundCalculator.MAX_SCORE).coerceIn(0f, 1f)
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(6.dp)
+                    .clearAndSetSemantics {},
+                color = colors.border,
+                trackColor = colors.border.copy(alpha = 0.22f),
+                strokeCap = StrokeCap.Round
+            )
 
             Spacer(modifier = Modifier.height(10.dp))
             HorizontalDivider(color = colors.border.copy(alpha = 0.35f))
