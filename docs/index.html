@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Índice PROFUND — App Android Accesible</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #12181e;
+      --muted: #3a4854;
+      --primary: #005a8d;
+      --border: #d0e7ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1419;
+        --surface: #172028;
+        --text: #e6edf3;
+        --muted: #c2cfd9;
+        --primary: #90caf9;
+        --border: #20405a;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+    }
+    h1 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+    a {
+      color: var(--primary);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Índice PROFUND — App Android</h1>
+    <p>
+      Calculadora clínica gratuita, de código abierto, 100% offline y accesible (WCAG 2.2 AA) para estimar el
+      pronóstico en pacientes pluripatológicos mediante el Índice PROFUND, con minicalculadora integrada del Índice
+      de Barthel y filtro previo de criterios A–H de Ollero-Baturone.
+    </p>
+    <div class="links">
+      <a class="btn" href="privacy.html">Política de Privacidad</a>
+      <a class="btn" href="https://github.com/suarezdaniel3c-star/IndiceProfundAndroid">Repositorio en GitHub</a>
+    </div>
+  </main>
+</body>
+</html>
