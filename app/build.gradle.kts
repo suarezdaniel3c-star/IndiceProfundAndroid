@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -9,9 +11,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        // IMPORTANTE: Cambia este applicationId por uno único tuyo antes de publicar en Play Store
-        // Ejemplo: "io.github.tuusuario.profund"
-        applicationId = "com.profund.calculator"
+        applicationId = "io.github.suarezdaniel3c.profund"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
@@ -44,18 +44,29 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     buildFeatures {
         compose = true
+    }
+
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
+
+    lint {
+        abortOnError = true
+        checkReleaseBuilds = true
     }
 
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
