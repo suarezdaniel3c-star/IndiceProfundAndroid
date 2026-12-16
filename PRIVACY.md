@@ -1,11 +1,14 @@
 # Política de Privacidad — Índice PROFUND
 
-**Última actualización:** Diciembre de 2026
+**Aplicación:** Índice PROFUND (`io.github.suarezdaniel3c.profund`)  
+**Última actualización:** Diciembre de 2026  
+**Repositorio público:** https://github.com/suarezdaniel3c-star/IndiceProfundAndroid
 
-La aplicación **Índice PROFUND** ha sido diseñada bajo el principio de privacidad por diseño:
+La aplicación **Índice PROFUND** ha sido diseñada bajo el principio de privacidad por diseño (*Privacy by Design*) y cumple con los requisitos de transparencia para aplicaciones de referencia médica:
 
-1. **Funcionamiento 100% sin conexión:** La aplicación no solicita permiso de acceso a internet ni se conecta a servidores externos.
-2. **Cero recolección de datos:** No recopila, almacena, transmite ni comparte datos personales de usuarios ni datos identificatorios de pacientes (nombres, DNI, historias clínicas ni identificadores de dispositivo).
-3. **Procesamiento local:** Todos los cálculos clínicos (Índice PROFUND, Índice de Barthel y criterios de pluripatología A–H) se ejecutan exclusivamente en la memoria volátil del dispositivo y se descartan al reiniciar o cerrar la app.
-4. **Portapapeles a demanda:** La función "Copiar resumen clínico anónimo" copia texto plano sin datos identificatorios al portapapeles del sistema únicamente cuando el usuario presiona el botón de forma explícita.
-5. **Aviso clínico:** Esta herramienta es de referencia y apoyo educativo/profesional; no realiza diagnósticos autónomos ni reemplaza el juicio clínico individualizado.
+1. **Funcionamiento 100% sin conexión (offline):** La aplicación no declara el permiso `android.permission.INTERNET` en su manifiesto (`AndroidManifest.xml`), no realiza solicitudes de red ni se conecta a servidores externos.
+2. **Cero recolección y cero compartición de datos:** No recopila, almacena, transmite ni comparte datos personales de usuarios, datos clínicos de pacientes (nombres, DNI, números de historia clínica, fechas de nacimiento) ni identificadores de dispositivo. No incluye SDKs de analítica, telemetría ni publicidad.
+3. **Procesamiento exclusivamente local y volátil:** Todos los cálculos clínicos (Índice PROFUND, Índice de Barthel y criterios de pluripatología A–H) se procesan únicamente en la memoria volátil (RAM) del dispositivo mientras la sesión está activa y se descartan al reiniciar o cerrar la aplicación (`android:allowBackup="false"`).
+4. **Copiado al portapapeles bajo acción explícita del usuario:** La función *"Copiar resumen clínico anónimo"* genera texto plano sin datos identificatorios y lo coloca en el portapapeles del sistema únicamente cuando el usuario pulsa el botón correspondiente.
+5. **Aviso clínico y alcance:** Esta herramienta tiene fines exclusivamente de referencia clínica, educación y apoyo profesional. No realiza diagnósticos autónomos, no sustituye el juicio clínico individualizado ni reemplaza la toma de decisiones compartidas con el paciente y su entorno.
+6. **Contacto:** Para consultas sobre privacidad, reporte de errores o auditoría de código, utiliza la sección *Issues* del repositorio oficial en GitHub.
