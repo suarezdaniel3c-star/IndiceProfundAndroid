@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -21,6 +22,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -43,6 +45,7 @@ import com.profund.calculator.domain.BarthelCalculator
 fun BarthelSheet(
     selections: Map<BarthelActivity, Int>,
     onSelectOption: (BarthelActivity, Int) -> Unit,
+    onReset: () -> Unit,
     onApply: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -159,14 +162,29 @@ fun BarthelSheet(
             HorizontalDivider()
             Spacer(modifier = Modifier.height(10.dp))
 
-            Button(
-                onClick = onApply,
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 20.dp)
-                    .defaultMinSize(minHeight = 48.dp)
+                    .navigationBarsPadding()
+                    .padding(bottom = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Text(text = "Aplicar Barthel ($totalScore pts) al Índice PROFUND")
+                OutlinedButton(
+                    onClick = onReset,
+                    modifier = Modifier
+                        .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
+                ) {
+                    Text(text = "Reiniciar")
+                }
+                Button(
+                    onClick = onApply,
+                    modifier = Modifier
+                        .weight(1.6f)
+                        .defaultMinSize(minHeight = 48.dp)
+                ) {
+                    Text(text = "Aplicar ($totalScore pts)")
+                }
             }
         }
     }
