@@ -142,6 +142,14 @@ class ProfundViewModel : ViewModel() {
         }
     }
 
+    fun resetBarthel() {
+        _uiState.update { current ->
+            current.copy(
+                barthelSelections = BarthelCalculator.defaultIndependentSelection()
+            )
+        }
+    }
+
     fun applyBarthelToProfund() {
         _uiState.update { current ->
             val score = BarthelCalculator.calculateScore(current.barthelSelections)
