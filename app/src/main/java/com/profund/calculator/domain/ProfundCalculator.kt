@@ -2,6 +2,15 @@ package com.profund.calculator.domain
 
 object ProfundCalculator {
 
+    const val MAX_SCORE = 30
+
+    fun riskLevelFor(score: Int): RiskLevel = when (score) {
+        in 0..2 -> RiskLevel.LOW
+        in 3..6 -> RiskLevel.LOW_INTERMEDIATE
+        in 7..10 -> RiskLevel.INTERMEDIATE_HIGH
+        else -> RiskLevel.HIGH
+    }
+
     fun calculate(
         selectedCriteria: Set<ProfundCriterion>,
         setting: CareSetting,
@@ -9,12 +18,7 @@ object ProfundCalculator {
         pluripathologyAssessment: PluripathologyAssessment? = null
     ): ProfundResult {
         val score = selectedCriteria.sumOf { it.points }
-        val risk = when (score) {
-            in 0..2 -> RiskLevel.LOW
-            in 3..6 -> RiskLevel.LOW_INTERMEDIATE
-            in 7..10 -> RiskLevel.INTERMEDIATE_HIGH
-            else -> RiskLevel.HIGH
-        }
+        val risk = riskLevelFor(score)
 
         return ProfundResult(
             totalScore = score,
@@ -44,13 +48,14 @@ object ProfundCalculator {
             sb.appendLine("- Criterio de pluripatología (Ollero-Baturone A-H): $status")
         }
 
-        sb.appendLine("- Puntaje total: ${result.totalScore}/30 puntos")
-        sb.appendLine("- Estrato de riesgo: ${result.riskLevel.label}")
+        sb.appendLine("- Puntaje total: ${result.totalScore}/$MAX_SCORE puntos")
+        sb.appendLine("- Estrato de riesgo: ${result.riskLevel.label} (${result.riskLevel.scoreRangeLabel})")
         sb.appendLine("- Ámbito evaluado: ${result.setting.shortLabel}")
         sb.appendLine("- ${result.setting.horizonLabel}: ${result.estimatedMortality}")
 
         if (result.computedBarthelScore != null) {
-            sb.appendLine("- Índice de Barthel calculado: ${result.computedBarthelScore}/100 pts")
+            val dependency = BarthelCalculator.dependencyCategory(result.computedBarthelScore)
+            sb.appendLine("- Índice de Barthel calculado: ${result.computedBarthelScore}/100 pts ($dependency)")
         }
 
         if (result.selectedCriteria.isEmpty()) {
@@ -62,6 +67,10 @@ object ProfundCalculator {
                 .forEach { criterion ->
                     sb.appendLine("  * ${criterion.title} (+${criterion.points} pts)")
                 }
+        }
+
+        if (result.setting == CareSetting.PRIMARY_CARE) {
+            sb.appendLine("- Calibración: En cohortes ambulatorias bajo gestión intensiva de casos puede sobreestimar la mortalidad observada.")
         }
 
         sb.appendLine("Nota: Herramienta de apoyo pronóstico; interpretar según juicio clínico individualizado.")
