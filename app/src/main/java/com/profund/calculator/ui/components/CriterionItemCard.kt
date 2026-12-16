@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.profund.calculator.domain.BarthelCalculator
 import com.profund.calculator.domain.ProfundCriterion
 
 @Composable
@@ -71,9 +72,10 @@ fun CriterionItemCard(
                         fontWeight = FontWeight.Medium
                     )
                     if (criterion == ProfundCriterion.BARTHEL_UNDER_60 && computedBarthelScore != null) {
+                        val dependency = BarthelCalculator.dependencyCategory(computedBarthelScore)
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Barthel calculado: $computedBarthelScore/100 puntos",
+                            text = "Barthel calculado: $computedBarthelScore/100 ($dependency)",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.secondary
                         )
