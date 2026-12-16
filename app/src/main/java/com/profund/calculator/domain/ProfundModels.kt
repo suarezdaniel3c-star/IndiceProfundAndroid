@@ -13,30 +13,35 @@ enum class CareSetting(val shortLabel: String, val horizonLabel: String) {
 
 enum class RiskLevel(
     val label: String,
+    val scoreRangeLabel: String,
     val hospitalOneYearMortality: String,
     val primaryCareTwoYearMortality: String,
     val clinicalGuidance: String
 ) {
     LOW(
         label = "Riesgo bajo",
+        scoreRangeLabel = "0–2 pts",
         hospitalOneYearMortality = "12,1% – 14,6%",
         primaryCareTwoYearMortality = "8,5% – 11,0%",
         clinicalGuidance = "Seguimiento habitual, optimización de enfermedades crónicas y prevención del deterioro funcional."
     ),
     LOW_INTERMEDIATE(
         label = "Riesgo bajo–intermedio",
+        scoreRangeLabel = "3–6 pts",
         hospitalOneYearMortality = "21,5% – 31,5%",
         primaryCareTwoYearMortality = "18,0% – 21,6%",
         clinicalGuidance = "Reforzar plan de cuidados compartidos, conciliación terapéutica y monitoreo de reingresos."
     ),
     INTERMEDIATE_HIGH(
         label = "Riesgo intermedio–alto",
+        scoreRangeLabel = "7–10 pts",
         hospitalOneYearMortality = "45,0% – 50,0%",
         primaryCareTwoYearMortality = "26,8% – 29,5%",
         clinicalGuidance = "Priorizar valoración geriátrica/integral, soporte al cuidador y revisión de objetivos terapéuticos."
     ),
     HIGH(
         label = "Riesgo alto",
+        scoreRangeLabel = "11–30 pts",
         hospitalOneYearMortality = "61,3% – 68,0%",
         primaryCareTwoYearMortality = "41,8% – 43,7%",
         clinicalGuidance = "Considerar enfoque paliativo, planificación anticipada de cuidados y desprescripción razonada."
@@ -118,4 +123,30 @@ data class ProfundResult(
             CareSetting.HOSPITAL_DISCHARGE -> riskLevel.hospitalOneYearMortality
             CareSetting.PRIMARY_CARE -> riskLevel.primaryCareTwoYearMortality
         }
+}
+
+data class ClinicalReference(
+    val title: String,
+    val citation: String
+)
+
+object ProfundEvidence {
+    val references = listOf(
+        ClinicalReference(
+            title = "Derivación y validación original del Índice PROFUND",
+            citation = "Bernabeu-Wittel M, Ollero-Baturone M, Moreno-Gaviño L, et al. Development of a new predictive model for polypathological patients. The PROFUND index. Eur J Intern Med. 2011;22(3):311–317."
+        ),
+        ClinicalReference(
+            title = "Criterios de Pluripatología (Categorías A–H)",
+            citation = "Ollero-Baturone M, et al. Proceso Asistencial Integrado: Atención a Pacientes Pluripatológicos. Consejería de Salud, Junta de Andalucía."
+        ),
+        ClinicalReference(
+            title = "Índice de Barthel (Actividades Básicas de la Vida Diaria)",
+            citation = "Mahoney FI, Barthel DW. Functional evaluation: The Barthel Index. Md State Med J. 1965;14:61–65."
+        ),
+        ClinicalReference(
+            title = "Calibración según ámbito asistencial",
+            citation = "En Atención Primaria o programas de gestión intensiva de casos, las tasas observadas de mortalidad pueden ser inferiores a las cohortes hospitalarias iniciales. Interpretar siempre junto al juicio clínico individualizado."
+        )
+    )
 }
