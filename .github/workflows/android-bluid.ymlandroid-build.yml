@@ -1,0 +1,68 @@
+name: Compilar Android (Tests + Lint + APK + AAB)
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Ejecutar pruebas unitarias
+        run: gradle testDebugUnitTest
+
+      - name: Ejecutar Android Lint
+        run: gradle lintDebug
+
+      - name: Compilar APK de prueba (debug)
+        run: gradle assembleDebug
+
+      - name: Compilar APK y AAB release (sin firma)
+        run: gradle assembleRelease bundleRelease
+
+      - name: Subir APK Debug como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: IndiceProfund-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Subir APK Release (sin firma) como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: IndiceProfund-release-unsigned-apk
+          path: app/build/outputs/apk/release/*.apk
+
+      - name: Subir AAB Release (sin firma) como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: IndiceProfund-release-unsigned-aab
+          path: app/build/outputs/bundle/release/*.aab
+
+      - name: Subir reportes de pruebas y Lint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: IndiceProfund-reports
+          path: |
+            app/build/reports/tests/
+            app/build/reports/lint-results*
+          if-no-files-found: ignore
