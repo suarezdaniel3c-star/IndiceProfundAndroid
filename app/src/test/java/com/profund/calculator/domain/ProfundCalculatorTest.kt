@@ -20,44 +20,65 @@ class ProfundCalculatorTest {
             selectedCriteria = ProfundCriterion.entries.toSet(),
             setting = CareSetting.HOSPITAL_DISCHARGE
         )
-        assertEquals(30, result.totalScore)
+        assertEquals(ProfundCalculator.MAX_SCORE, result.totalScore)
         assertEquals(RiskLevel.HIGH, result.riskLevel)
     }
 
     @Test
-    fun `puntos de corte entre estratos son exactos`() {
-        val low = ProfundCalculator.calculate(
-            setOf(ProfundCriterion.NO_CAREGIVER_OR_NON_SPOUSE),
-            CareSetting.PRIMARY_CARE
+    fun `cada criterio individual aporta su puntaje validado`() {
+        val expectedPoints = mapOf(
+            ProfundCriterion.AGE_85_OR_OLDER to 3,
+            ProfundCriterion.ACTIVE_NEOPLASIA to 6,
+            ProfundCriterion.DEMENTIA to 3,
+            ProfundCriterion.SEVERE_DYSPNEA to 3,
+            ProfundCriterion.DELIRIUM_LAST_ADMISSION to 3,
+            ProfundCriterion.HEMOGLOBIN_UNDER_10 to 3,
+            ProfundCriterion.BARTHEL_UNDER_60 to 4,
+            ProfundCriterion.NO_CAREGIVER_OR_NON_SPOUSE to 2,
+            ProfundCriterion.FOUR_OR_MORE_ADMISSIONS to 3
         )
-        assertEquals(RiskLevel.LOW, low.riskLevel)
-
-        val lowMid = ProfundCalculator.calculate(
-            setOf(ProfundCriterion.DEMENTIA),
-            CareSetting.PRIMARY_CARE
-        )
-        assertEquals(RiskLevel.LOW_INTERMEDIATE, lowMid.riskLevel)
-
-        val midHigh = ProfundCalculator.calculate(
-            setOf(ProfundCriterion.BARTHEL_UNDER_60, ProfundCriterion.DEMENTIA),
-            CareSetting.HOSPITAL_DISCHARGE
-        )
-        assertEquals(RiskLevel.INTERMEDIATE_HIGH, midHigh.riskLevel)
-
-        val high = ProfundCalculator.calculate(
-            setOf(
-                ProfundCriterion.ACTIVE_NEOPLASIA,
-                ProfundCriterion.DEMENTIA,
-                ProfundCriterion.NO_CAREGIVER_OR_NON_SPOUSE
-            ),
-            CareSetting.HOSPITAL_DISCHARGE
-        )
-        assertEquals(RiskLevel.HIGH, high.riskLevel)
+        expectedPoints.forEach { (criterion, points) ->
+            val result = ProfundCalculator.calculate(setOf(criterion), CareSetting.HOSPITAL_DISCHARGE)
+            assertEquals("Puntaje incorrecto para ${criterion.name}", points, result.totalScore)
+        }
     }
 
     @Test
-    fun `umbral de Barthel menor a 60 funciona correctamente`() {
-        assertTrue(BarthelCalculator.meetsProfundThreshold(55))
-        assertFalse(BarthelCalculator.meetsProfundThreshold(60))
+    fun `puntos de corte entre estratos son exactos`() {
+        assertEquals(RiskLevel.LOW, ProfundCalculator.riskLevelFor(0))
+        assertEquals(RiskLevel.LOW, ProfundCalculator.riskLevelFor(2))
+        assertEquals(RiskLevel.LOW_INTERMEDIATE, ProfundCalculator.riskLevelFor(3))
+        assertEquals(RiskLevel.LOW_INTERMEDIATE, ProfundCalculator.riskLevelFor(6))
+        assertEquals(RiskLevel.INTERMEDIATE_HIGH, ProfundCalculator.riskLevelFor(7))
+        assertEquals(RiskLevel.INTERMEDIATE_HIGH, ProfundCalculator.riskLevelFor(10))
+        assertEquals(RiskLevel.HIGH, ProfundCalculator.riskLevelFor(11))
+        assertEquals(RiskLevel.HIGH, ProfundCalculator.riskLevelFor(30))
+    }
+
+    @Test
+    fun `mortalidad estimada cambia segun el ambito asistencial`() {
+        val criteria = setOf(ProfundCriterion.ACTIVE_NEOPLASIA, ProfundCriterion.DEMENTIA) // 9 pts
+        val hospital = ProfundCalculator.calculate(criteria, CareSetting.HOSPITAL_DISCHARGE)
+        val primary = ProfundCalculator.calculate(criteria, CareSetting.PRIMARY_CARE)
+
+        assertEquals(RiskLevel.INTERMEDIATE_HIGH, hospital.riskLevel)
+        assertEquals("45,0% – 50,0%", hospital.estimatedMortality)
+        assertEquals("26,8% – 29,5%", primary.estimatedMortality)
+    }
+
+    @Test
+    fun `resumen anonimo incluye Barthel y nota de calibracion en Atencion Primaria`() {
+        val result = ProfundCalculator.calculate(
+            selectedCriteria = setOf(ProfundCriterion.BARTHEL_UNDER_60),
+            setting = CareSetting.PRIMARY_CARE,
+            computedBarthelScore = 50
+        )
+
+        val summary = ProfundCalculator.formatAnonymousClinicalSummary(result)
+        assertTrue(summary.contains("4/30 puntos"))
+        assertTrue(summary.contains("50/100 pts (Dependencia moderada)"))
+        assertTrue(summary.contains("Atención Primaria"))
+        assertTrue(summary.contains("sobreestimar la mortalidad observada"))
+        assertFalse(summary.contains("DNI"))
     }
 }
