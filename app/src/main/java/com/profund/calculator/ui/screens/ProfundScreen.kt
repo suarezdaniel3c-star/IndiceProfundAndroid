@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -50,12 +52,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.profund.calculator.domain.CareSetting
 import com.profund.calculator.domain.PluripathologyAssessment
 import com.profund.calculator.domain.ProfundCriterion
+import com.profund.calculator.domain.ProfundEvidence
+import com.profund.calculator.domain.RiskLevel
 import com.profund.calculator.ui.ProfundViewModel
 import com.profund.calculator.ui.components.BarthelSheet
 import com.profund.calculator.ui.components.CriterionItemCard
@@ -147,7 +152,12 @@ fun ProfundScreen(
                                 ),
                                 modifier = Modifier.defaultMinSize(minHeight = 48.dp)
                             ) {
-                                Text(text = setting.shortLabel)
+                                Text(
+                                    text = setting.shortLabel,
+                                    maxLines = 2,
+                                    softWrap = true,
+                                    textAlign = TextAlign.Center
+                                )
                             }
                         }
                     }
@@ -173,7 +183,7 @@ fun ProfundScreen(
 
             item(key = "criteria_heading") {
                 Text(
-                    text = "Criterios pronósticos (9 variables)",
+                    text = "Criterios pronósticos (${state.selectedCriteria.size}/${ProfundCriterion.entries.size} activos)",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
@@ -224,19 +234,46 @@ fun ProfundScreen(
     if (state.showEvidenceDialog) {
         AlertDialog(
             onDismissRequest = { viewModel.dismissEvidenceDialog() },
-            title = { Text("Base científica y privacidad") },
+            title = { Text("Evidencia científica y privacidad") },
             text = {
-                Text(
-                    text = "Modelo original: Bernabeu-Wittel M, Ollero-Baturone M, Moreno-Gaviño L, et al. " +
-                        "Development of a new predictive model for polypathological patients. The PROFUND index. " +
-                        "Eur J Intern Med. 2011;22(3):311–317.
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = "Estratificación de riesgo (Bernabeu-Wittel et al., 2011):",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    RiskLevel.entries.forEach { level ->
+                        Text(
+                            text = "• ${level.label} (${level.scoreRangeLabel}): " +
+                                "1 año alta ${level.hospitalOneYearMortality} · " +
+                                "2 años AP ${level.primaryCareTwoYearMortality}",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
 
-" +
-                        "Criterios de pluripatología (A–H): Ollero-Baturone M et al., Proceso Asistencial Integrado Atención a Pacientes Pluripatológicos.
+                    ProfundEvidence.references.forEach { reference ->
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = reference.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                text = reference.citation,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
 
-" +
-                        "Privacidad por diseño: esta aplicación funciona 100% sin conexión y no solicita ni almacena datos personales del paciente."
-                )
+                    Text(
+                        text = "Privacidad por diseño: funciona 100% sin conexión (sin permiso INTERNET) y no recopila ni almacena datos personales del paciente.",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.dismissEvidenceDialog() }) {
@@ -252,6 +289,7 @@ fun ProfundScreen(
             onSelectOption = { activity, points ->
                 viewModel.updateBarthelActivity(activity, points)
             },
+            onReset = { viewModel.resetBarthel() },
             onApply = { viewModel.applyBarthelToProfund() },
             onDismiss = { viewModel.dismissBarthelSheet() }
         )
