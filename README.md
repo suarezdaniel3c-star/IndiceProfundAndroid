@@ -20,12 +20,15 @@ Calculadora clínica gratuita, de código abierto, 100% offline y diseñada con 
 
 ---
 
-## Documentación de la revisión sistemática
+## Documentación de la revisión sistemática y publicación
 
 El diseño clínico y de usabilidad de esta aplicación se fundamenta en una revisión sistemática en dos ramas:
 
 - [Protocolo PRISMA 2020 (Rama A clínica + Rama B mHealth)](docs/PRISMA_2020_PROTOCOL.md): preguntas PICOTS/PCC, ecuaciones de búsqueda para PubMed y LILACS, criterios de elegibilidad, matriz CHARMS, PROBAST y trazabilidad hacia la app.
 - [Matriz MARS, Accesibilidad WCAG 2.2 AA y Piloto SUS](docs/MARS_ACCESSIBILITY_MATRIX.md): instrumento de auditoría para calculadoras médicas Android, viñetas clínicas de prueba y guía para el piloto de usabilidad.
+- [Kit de Prueba Cerrada en Google Play (12 testers × 14 días)](docs/CLOSED_TESTING_KIT.md): invitación para colegas, cuestionario SUS y plantilla para solicitar acceso a Producción.
+- [Firma automática en GitHub Actions](docs/SIGNING_GITHUB_ACTIONS.md): cómo generar tu keystore `.jks` y cargar los Secrets para obtener el `.aab` firmado directo desde CI.
+- [Política de Privacidad Web (GitHub Pages)](docs/privacy.html) · [Versión Markdown](PRIVACY.md)
 
 ---
 
@@ -39,7 +42,7 @@ El diseño clínico y de usabilidad de esta aplicación se fundamenta en una rev
    - `gradle assembleDebug`, `gradle assembleRelease` y `gradle bundleRelease`.
 3. Al finalizar, descarga desde **Artifacts**:
    - `IndiceProfund-debug-apk`: APK listo para instalar y probar en un teléfono Android.
-   - `IndiceProfund-release-unsigned-apk` y `IndiceProfund-release-unsigned-aab`: artefactos release listos para firma.
+   - `IndiceProfund-release-apk` y `IndiceProfund-release-aab`: artefactos release (firmados automáticamente si configuraste los Secrets de firma).
    - `IndiceProfund-reports`: reportes HTML/XML de pruebas y Lint.
 
 ### Opción B — En tu computadora con Android Studio
