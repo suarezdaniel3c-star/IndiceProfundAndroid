@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Índice PROFUND</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #12181e;
+      --muted: #3a4854;
+      --primary: #005a8d;
+      --border: #d0e7ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1419;
+        --surface: #172028;
+        --text: #e6edf3;
+        --muted: #c2cfd9;
+        --primary: #90caf9;
+        --border: #20405a;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+    }
+    h1 {
+      margin-top: 0;
+      color: var(--primary);
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+    h2 {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+    ul {
+      padding-left: 1.25rem;
+    }
+    li {
+      margin-bottom: 0.75rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(0, 90, 141, 0.12);
+    }
+    a {
+      color: var(--primary);
+    }
+    .notice {
+      margin-top: 1.5rem;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      background: rgba(0, 90, 141, 0.08);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Política de Privacidad — Índice PROFUND</h1>
+    <p class="meta">
+      <strong>Aplicación:</strong> Índice PROFUND (<code>io.github.suarezdaniel3c.profund</code>)<br />
+      <strong>Última actualización:</strong> Diciembre de 2026<br />
+      <strong>Código fuente:</strong>
+      <a href="https://github.com/suarezdaniel3c-star/IndiceProfundAndroid">github.com/suarezdaniel3c-star/IndiceProfundAndroid</a>
+    </p>
+
+    <p>
+      La aplicación <strong>Índice PROFUND</strong> fue diseñada bajo el principio de privacidad por diseño
+      (<em>Privacy by Design</em>) para profesionales y estudiantes de la salud.
+    </p>
+
+    <ul>
+      <li>
+        <strong>Funcionamiento 100% sin conexión (offline):</strong> la aplicación no declara el permiso
+        <code>android.permission.INTERNET</code> en <code>AndroidManifest.xml</code>, no realiza solicitudes
+        de red ni se conecta a servidores externos.
+      </li>
+      <li>
+        <strong>Cero recolección y cero compartición de datos:</strong> no recopila, almacena, transmite ni
+        comparte datos personales de usuarios, datos identificatorios de pacientes (nombre, DNI, número de
+        historia clínica, fecha de nacimiento) ni identificadores del dispositivo. No incluye SDKs de analítica,
+        telemetría ni publicidad.
+      </li>
+      <li>
+        <strong>Procesamiento exclusivamente local y volátil:</strong> todos los cálculos clínicos (Índice PROFUND,
+        Índice de Barthel y criterios de pluripatología A–H) se ejecutan en la memoria volátil (RAM) del
+        dispositivo durante la sesión y se descartan al reiniciar o cerrar la aplicación
+        (<code>android:allowBackup="false"</code>).
+      </li>
+      <li>
+        <strong>Copiado al portapapeles bajo acción explícita del usuario:</strong> la función
+        <em>"Copiar resumen clínico anónimo"</em> genera texto plano sin datos identificatorios únicamente
+        cuando el usuario presiona el botón de forma explícita.
+      </li>
+    </ul>
+
+    <div class="notice">
+      <strong>Aviso clínico:</strong> esta aplicación es una herramienta de referencia y educación profesional
+      basada en evidencia publicada (Bernabeu-Wittel et al., <em>Eur J Intern Med</em>, 2011). No realiza
+      diagnósticos autónomos ni reemplaza el juicio clínico individualizado.
+    </div>
+
+    <h2>Contacto</h2>
+    <p>
+      Para consultas sobre privacidad, auditoría técnica o reporte de incidentes, puedes abrir un reporte en la
+      sección <em>Issues</em> del
+      <a href="https://github.com/suarezdaniel3c-star/IndiceProfundAndroid/issues">repositorio oficial en GitHub</a>.
+    </p>
+  </main>
+</body>
+</html>
