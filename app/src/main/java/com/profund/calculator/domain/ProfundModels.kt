@@ -1,13 +1,34 @@
 package com.profund.calculator.domain
 
-enum class CareSetting(val shortLabel: String, val horizonLabel: String) {
+enum class CareSetting(
+    val shortLabel: String,
+    val fullLabel: String,
+    val horizonLabel: String,
+    val clinicalFocus: String
+) {
+    HOSPITAL_ADMISSION(
+        shortLabel = "Ingreso",
+        fullLabel = "Ingreso a internación",
+        horizonLabel = "Mortalidad estimada a 12 meses (referencia hospitalaria)",
+        clinicalFocus = "Priorizar: Criterios A–H, PROFUND (Barthel basal 2 semanas previas), Pfeiffer, MNA-SF, Gijón y Braden."
+    ),
+    INPATIENT(
+        shortLabel = "Internado",
+        fullLabel = "Paciente internado",
+        horizonLabel = "Mortalidad estimada a 12 meses (referencia hospitalaria)",
+        clinicalFocus = "Priorizar: Delirium, Braden (UPP), MNA-SF/VGS, PALIAR (si crónico no oncológico avanzado) y PROFUNCTION."
+    ),
     HOSPITAL_DISCHARGE(
-        shortLabel = "Alta hospitalaria",
-        horizonLabel = "Mortalidad estimada a 12 meses (alta hospitalaria)"
+        shortLabel = "Alta",
+        fullLabel = "Alta hospitalaria",
+        horizonLabel = "Mortalidad estimada a 12 meses (alta hospitalaria)",
+        clinicalFocus = "Priorizar: PROFUND al alta, PROFUNCTION (deterioro funcional a 12 m), Lawton y Brody, Gijón y Zarit."
     ),
     PRIMARY_CARE(
-        shortLabel = "Atención Primaria",
-        horizonLabel = "Mortalidad estimada a 24 meses (Atención Primaria)"
+        shortLabel = "Ambulatorio",
+        fullLabel = "Ambulatorio / Atención Primaria",
+        horizonLabel = "Mortalidad estimada a 24 meses (Atención Primaria)",
+        clinicalFocus = "Priorizar: PROFUND (con nota de calibración), Charlson, Lawton y Brody, CFS, Pfeiffer, Yesavage y Zarit."
     )
 }
 
@@ -120,9 +141,14 @@ data class ProfundResult(
 ) {
     val estimatedMortality: String
         get() = when (setting) {
-            CareSetting.HOSPITAL_DISCHARGE -> riskLevel.hospitalOneYearMortality
             CareSetting.PRIMARY_CARE -> riskLevel.primaryCareTwoYearMortality
+            CareSetting.HOSPITAL_ADMISSION,
+            CareSetting.INPATIENT,
+            CareSetting.HOSPITAL_DISCHARGE -> riskLevel.hospitalOneYearMortality
         }
+
+    val isHighRiskAlert: Boolean
+        get() = totalScore >= 7
 }
 
 data class ClinicalReference(
@@ -133,20 +159,40 @@ data class ClinicalReference(
 object ProfundEvidence {
     val references = listOf(
         ClinicalReference(
-            title = "Derivación y validación original del Índice PROFUND",
+            title = "Índice PROFUND (Bernabeu-Wittel et al., 2011)",
             citation = "Bernabeu-Wittel M, Ollero-Baturone M, Moreno-Gaviño L, et al. Development of a new predictive model for polypathological patients. The PROFUND index. Eur J Intern Med. 2011;22(3):311–317."
         ),
         ClinicalReference(
-            title = "Criterios de Pluripatología (Categorías A–H)",
+            title = "Índice PALIAR (mortalidad a 6 meses en crónicos no oncológicos)",
+            citation = "Bernabeu-Wittel M, Ruiz-Cantero A, Murcia-Zaragoza J, et al. Precisión de los índices PROFUND y PALIAR en enfermedades crónicas médicas no oncológicas avanzadas. J Pain Symptom Manage. 2014;47(3):551–565."
+        ),
+        ClinicalReference(
+            title = "Índice PROFUNCTION (deterioro funcional a 12 meses)",
+            citation = "Bernabeu-Wittel M, et al. Desarrollo y validación de un índice pronóstico de deterioro funcional en pacientes pluripatológicos (PROFUNCTION). Consejería de Salud / PAIDI."
+        ),
+        ClinicalReference(
+            title = "Criterios de Pluripatología A–H",
             citation = "Ollero-Baturone M, et al. Proceso Asistencial Integrado: Atención a Pacientes Pluripatológicos. Consejería de Salud, Junta de Andalucía."
         ),
         ClinicalReference(
-            title = "Índice de Barthel (Actividades Básicas de la Vida Diaria)",
-            citation = "Mahoney FI, Barthel DW. Functional evaluation: The Barthel Index. Md State Med J. 1965;14:61–65."
+            title = "Comorbilidad de Charlson",
+            citation = "Charlson ME, Pompei P, Ales KL, MacKenzie CR. A new method of classifying prognostic comorbidity in longitudinal studies. J Chronic Dis. 1987;40(5):373–383."
         ),
         ClinicalReference(
-            title = "Calibración según ámbito asistencial",
-            citation = "En Atención Primaria o programas de gestión intensiva de casos, las tasas observadas de mortalidad pueden ser inferiores a las cohortes hospitalarias iniciales. Interpretar siempre junto al juicio clínico individualizado."
+            title = "Valoración Funcional y Fragilidad (Barthel, Lawton y Brody, CFS)",
+            citation = "Mahoney FI, Barthel DW (Md State Med J, 1965); Lawton MP, Brody EM (Gerontologist, 1969); Rockwood K, et al. Clinical Frailty Scale (CMAJ, 2005)."
+        ),
+        ClinicalReference(
+            title = "Valoración Cognitiva y Psicoafectiva (Pfeiffer, MMSE/Lobo, Yesavage)",
+            citation = "Pfeiffer E (J Am Geriatr Soc, 1975); Folstein MF et al. / Lobo A et al. (MEC); Yesavage JA et al. GDS-15 (J Psychiatr Res, 1983)."
+        ),
+        ClinicalReference(
+            title = "Valoración Social, Nutricional y Cuidados (Gijón, Zarit, MNA-SF/VGS, Braden)",
+            citation = "García González JV et al. (Escala de Gijón, Aten Primaria 1999); Zarit SH / Gort AM (Zarit reducida 7 ítems); Rubenstein LZ et al. (MNA-SF); Bergstrom N et al. (Braden, Nurs Res 1987)."
+        ),
+        ClinicalReference(
+            title = "Calibración según ámbito y combinación nutricional",
+            citation = "En Atención Primaria o programas de gestión intensiva de casos, el PROFUND puede sobreestimar la mortalidad observada. La combinación con valoración nutricional (VGS/MNA) mejora la capacidad discriminativa."
         )
     )
 }
