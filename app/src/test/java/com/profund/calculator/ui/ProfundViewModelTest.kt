@@ -84,8 +84,11 @@ class ProfundViewModelTest {
         vm.applyGijon() // 13 pts (alerta)
 
         val summary = vm.buildFullMultidimensionalSummary()
+        assertTrue(summary.contains("HIPP — VALORACIÓN MULTIDIMENSIONAL"))
         assertTrue(summary.contains("Ingreso a internación"))
         assertTrue(summary.contains("Valoración Sociofamiliar de Gijón: 13/25 pts"))
+        assertTrue(summary.contains("CÁLCULO CONJUNTO DE MORBIMORTALIDAD"))
         assertTrue(summary.contains("ALERTAS CLÍNICAS ACTIVAS"))
+        assertEquals(com.profund.calculator.domain.AxisRiskTier.HIGH, vm.uiState.value.jointMorbimortality.mortalityTier)
     }
 }
