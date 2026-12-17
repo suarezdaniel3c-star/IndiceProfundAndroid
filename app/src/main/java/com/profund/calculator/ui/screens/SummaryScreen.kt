@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.profund.calculator.domain.ScaleId
 import com.profund.calculator.ui.ProfundUiState
+import com.profund.calculator.ui.components.JointMorbimortalityCard
 
 @Composable
 fun SummaryScreen(
@@ -136,6 +137,10 @@ fun SummaryScreen(
                     }
                 }
             }
+        }
+
+        item(key = "joint_morbimortality_card") {
+            JointMorbimortalityCard(jointResult = state.jointMorbimortality)
         }
 
         item(key = "actions_row") {
