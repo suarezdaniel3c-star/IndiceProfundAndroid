@@ -1,0 +1,4 @@
+Versión 1.1.0 — Nuevo nombre HIPP (Herramienta Integral del Paciente pluripatológico):
+• 4 momentos asistenciales: Ingreso a internación, Paciente internado, Alta hospitalaria y Ambulatorio.
+• Nuevas escalas integradas: PALIAR, Charlson, Lawton-Brody, PROFUNCTION, CFS, Pfeiffer, MMSE/MEC, Yesavage GDS-15, Gijón, Zarit, MNA-SF y Braden.
+• Tablero de resumen multidimensional con alertas y exportación anónima.
