@@ -89,6 +89,9 @@ class ProfundViewModelTest {
         assertTrue(summary.contains("Valoración Sociofamiliar de Gijón: 13/25 pts"))
         assertTrue(summary.contains("CÁLCULO CONJUNTO DE MORBIMORTALIDAD"))
         assertTrue(summary.contains("ALERTAS CLÍNICAS ACTIVAS"))
+        assertEquals(com.profund.calculator.domain.AxisRiskTier.MODERATE, vm.uiState.value.jointMorbimortality.mortalityTier)
+
+        vm.toggleCriterion(ProfundCriterion.AGE_85_OR_OLDER) // +3 -> 12 pts (Riesgo alto >= 11)
         assertEquals(com.profund.calculator.domain.AxisRiskTier.HIGH, vm.uiState.value.jointMorbimortality.mortalityTier)
     }
 }
