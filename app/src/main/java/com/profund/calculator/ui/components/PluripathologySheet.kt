@@ -131,12 +131,22 @@ fun PluripathologySheet(
                         )
                         Text(
                             text = if (assessment.meetsCriteria) {
-                                "Población diana validada para aplicar el Índice PROFUND."
+                                "Población diana validada para aplicar el Índice PROFUND. Peso acumulado de categorías: ${assessment.totalMorbidityWeight} pts."
                             } else {
                                 "Se requieren 2 o más categorías clínicas distintas. Puedes continuar igualmente al PROFUND con cautela."
                             },
                             style = MaterialTheme.typography.bodySmall
                         )
+                        if (assessment.detectedSynergies.isNotEmpty()) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            assessment.detectedSynergies.forEach { synergy ->
+                                Text(
+                                    text = "• $synergy",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -194,6 +204,12 @@ fun PluripathologySheet(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary
                                 )
+                                Text(
+                                    text = category.cohortPrevalence,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.secondary,
+                                    fontWeight = FontWeight.SemiBold
+                                )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 category.criteria.forEach { criterionText ->
                                     Text(
@@ -202,6 +218,17 @@ fun PluripathologySheet(
                                         modifier = Modifier.padding(bottom = 3.dp)
                                     )
                                 }
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = "Morbilidad: ${category.morbidityProfile}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(
+                                    text = "Mortalidad: ${category.mortalityProfile}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             }
                         }
                     }
