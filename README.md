@@ -1,6 +1,6 @@
-# Índice PROFUND — Aplicación Android Accesible
+# HIPP — Herramienta Integral del Paciente pluripatológico (Android)
 
-Calculadora clínica gratuita, de código abierto, 100% offline y diseñada con criterios de accesibilidad **WCAG 2.2 AA** y **Material Design 3** para estimar el pronóstico en pacientes pluripatológicos mediante el **Índice PROFUND**.
+Aplicación clínica gratuita, de código abierto, 100% offline y diseñada con criterios de accesibilidad **WCAG 2.2 AA** y **Material Design 3** para la valoración multidimensional del paciente pluripatológico (con **Índice PROFUND** como eje pronóstico principal y 13 herramientas complementarias).
 
 - **Application ID:** `io.github.suarezdaniel3c.profund`
 - **Licencia:** MIT ([LICENSE](LICENSE))
@@ -8,15 +8,19 @@ Calculadora clínica gratuita, de código abierto, 100% offline y diseñada con 
 
 ---
 
-## Funcionalidades incluidas
+## Funcionalidades incluidas (v1.1.0)
 
-- **Cálculo completo del Índice PROFUND** (9 variables dicotómicas, 0 a 30 puntos y 4 estratos de riesgo con barra visual de progreso).
-- **Selector de ámbito asistencial:** Alta hospitalaria (mortalidad a 12 meses) y Atención Primaria (mortalidad a 24 meses, con nota clínica de calibración).
-- **Filtro previo opcional de Pluripatología (A–H)** según criterios de Ollero-Baturone.
-- **Minicalculadora integrada del Índice de Barthel** (10 actividades, con botón de reinicio rápido) vinculada automáticamente al umbral menor a 60 puntos.
-- **Resumen clínico anónimo** listo para copiar al portapapeles sin solicitar ni almacenar datos del paciente.
-- **Diálogo de evidencia científica** con referencias bibliográficas y tabla resumida de estratos.
-- **Accesibilidad universal (WCAG 2.2 AA):** soporte para TalkBack (`LiveRegionMode.Polite`, encabezados semánticos), alto contraste en modo claro y oscuro (`values-night/themes.xml`), objetivos táctiles ≥ 48 dp y soporte para escalado de fuente al 200%.
+- **4 momentos asistenciales:** *Ingreso a internación*, *Paciente internado*, *Alta hospitalaria* y *Ambulatorio / Atención Primaria*, con recomendación de escalas priorizadas por escenario.
+- **Dimensión 1 — Pronóstico y Comorbilidad:**
+  - **Índice PROFUND** (9 variables, 0–30 pts, 4 estratos y calibración ambulatoria).
+  - **Índice PALIAR** (mortalidad a 6 meses en enfermedad crónica no oncológica avanzada).
+  - **Índice de Charlson ajustado por edad** (19 comorbilidades y supervivencia a 10 años).
+  - **Criterios de Ollero (A–H)** para confirmar pluripatología.
+- **Dimensión 2 — Funcionalidad y Fragilidad:** **Índice de Barthel** (sincronizado con PROFUND), **Lawton y Brody** (AIVD), **Índice PROFUNCTION** (deterioro funcional a 12 meses) y **Escala Clínica de Fragilidad (CFS 1–9)**.
+- **Dimensión 3 — Cognitiva y Psicoafectiva:** **Cuestionario de Pfeiffer (SPMSQ)** con ajuste educativo, **Mini-Mental (MMSE / MEC Lobo)** y **Yesavage (GDS-15)**.
+- **Dimensión 4 — Social, Nutricional y Cuidados:** **Escala de Gijón**, **Zarit reducida (7 ítems)**, **MNA-SF** y **Escala de Braden**.
+- **Tablero de Resumen Multidimensional:** alertas automáticas por punto de corte y exportación anónima unificada al portapapeles.
+- **Accesibilidad universal (WCAG 2.2 AA):** soporte para TalkBack (`LiveRegionMode.Polite`, encabezados semánticos), alto contraste claro/oscuro, objetivos táctiles ≥ 48 dp y escalado al 200%.
 
 ---
 
@@ -42,7 +46,7 @@ El diseño clínico y de usabilidad de esta aplicación se fundamenta en una rev
    - `gradle assembleDebug`, `gradle assembleRelease` y `gradle bundleRelease`.
 3. Al finalizar, descarga desde **Artifacts**:
    - `IndiceProfund-debug-apk`: APK listo para instalar y probar en un teléfono Android.
-   - `IndiceProfund-release-apk` y `IndiceProfund-release-aab`: artefactos release (firmados automáticamente si configuraste los Secrets de firma).
+   - `IndiceProfund-release-unsigned-apk` y `IndiceProfund-release-unsigned-aab`: artefactos release listos para firma.
    - `IndiceProfund-reports`: reportes HTML/XML de pruebas y Lint.
 
 ### Opción B — En tu computadora con Android Studio
