@@ -50,7 +50,7 @@ object ProfundCalculator {
 
         sb.appendLine("- Puntaje total: ${result.totalScore}/$MAX_SCORE puntos")
         sb.appendLine("- Estrato de riesgo: ${result.riskLevel.label} (${result.riskLevel.scoreRangeLabel})")
-        sb.appendLine("- Ámbito evaluado: ${result.setting.shortLabel}")
+        sb.appendLine("- Momento / ámbito evaluado: ${result.setting.fullLabel}")
         sb.appendLine("- ${result.setting.horizonLabel}: ${result.estimatedMortality}")
 
         if (result.computedBarthelScore != null) {
