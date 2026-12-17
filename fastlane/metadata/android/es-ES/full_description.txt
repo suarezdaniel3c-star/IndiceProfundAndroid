@@ -1,11 +1,13 @@
-Calculadora clínica gratuita, libre de anuncios y 100% offline para profesionales y estudiantes de salud que evalúan pacientes pluripatológicos mediante el Índice PROFUND.
+HIPP (Herramienta Integral del Paciente pluripatológico) es una aplicación clínica gratuita, libre de anuncios y 100% offline para profesionales y estudiantes de salud.
 
-Funciones principales:
-• Cálculo inmediato de las 9 variables del Índice PROFUND (0 a 30 puntos) con definiciones operativas integradas.
-• Estratificación de riesgo diferenciada por ámbito: Alta hospitalaria (12 meses) y Atención Primaria (24 meses).
-• Filtro previo opcional de categorías clínicas de Pluripatología (A–H de Ollero-Baturone).
-• Minicalculadora integrada del Índice de Barthel (umbral menor a 60 puntos).
-• Copiado de resumen clínico anónimo para historia clínica sin almacenar datos del paciente.
+Evaluación multidimensional organizada según 4 momentos asistenciales: Ingreso a internación, Paciente internado, Alta hospitalaria y Ambulatorio / Atención Primaria.
+
+Escalas incluidas por dimensión clínica:
+• Pronóstico y comorbilidad: Índice PROFUND (9 variables), Índice PALIAR (mortalidad a 6 meses), Índice de Charlson ajustado por edad y Criterios de Ollero (categorías A–H).
+• Funcionalidad y fragilidad: Índice de Barthel (sincronizado con PROFUND), Escala de Lawton y Brody, Índice PROFUNCTION y Escala Clínica de Fragilidad (CFS 1–9).
+• Cognitiva y psicoafectiva: Cuestionario de Pfeiffer (SPMSQ), Mini-Mental (MMSE / MEC Lobo) y Escala de Depresión Geriátrica de Yesavage (GDS-15).
+• Social, nutricional y cuidados: Escala sociofamiliar de Gijón, Zarit reducida (7 ítems), MNA-SF y Escala de Braden.
+• Exportación anónima unificada al portapapeles con tablero de alertas clínicas, sin almacenar datos del paciente.
 • Accesibilidad nativa: compatible con TalkBack, alto contraste claro/oscuro y texto escalable al 200%.
 
-Aviso clínico: herramienta de referencia basada en Bernabeu-Wittel et al. (Eur J Intern Med, 2011). No diagnostica ni reemplaza el juicio clínico individualizado.
+Aviso clínico: herramienta de referencia basada en evidencia publicada. No diagnostica ni reemplaza el juicio clínico individualizado.
