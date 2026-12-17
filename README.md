@@ -19,7 +19,9 @@ Aplicación clínica gratuita, de código abierto, 100% offline y diseñada con 
 - **Dimensión 2 — Funcionalidad y Fragilidad:** **Índice de Barthel** (sincronizado con PROFUND), **Lawton y Brody** (AIVD), **Índice PROFUNCTION** (deterioro funcional a 12 meses) y **Escala Clínica de Fragilidad (CFS 1–9)**.
 - **Dimensión 3 — Cognitiva y Psicoafectiva:** **Cuestionario de Pfeiffer (SPMSQ)** con ajuste educativo, **Mini-Mental (MMSE / MEC Lobo)** y **Yesavage (GDS-15)**.
 - **Dimensión 4 — Social, Nutricional y Cuidados:** **Escala de Gijón**, **Zarit reducida (7 ítems)**, **MNA-SF** y **Escala de Braden**.
-- **Tablero de Resumen Multidimensional:** alertas automáticas por punto de corte y exportación anónima unificada al portapapeles.
+- **Criterios de Ollero (A–H) con morbimortalidad por categoría:** prevalencia, riesgo de reingreso/mortalidad por categoría y detección automática de sinergias (cardiorrenal A+B, cardiopulmonar A+C, neuro-osteoarticular E+H).
+- **Cálculo Conjunto de Morbimortalidad Multidimensional:** integra las categorías A–H junto con las 4 dimensiones clínicas en tres ejes (*Mortalidad conjunta*, *Morbilidad y reingresos*, *Deterioro funcional y cuidados*) y plan sugerido según ECA Cochrane (Ellis et al., 2017), cohortes multicéntricas PROFUND/PALIAR/PROFUNCTION/UMIPIC y metaanálisis validados.
+- **Tablero de Resumen Multidimensional:** alertas automáticas por punto de corte, cálculo conjunto y exportación anónima unificada al portapapeles.
 - **Accesibilidad universal (WCAG 2.2 AA):** soporte para TalkBack (`LiveRegionMode.Polite`, encabezados semánticos), alto contraste claro/oscuro, objetivos táctiles ≥ 48 dp y escalado al 200%.
 
 ---
