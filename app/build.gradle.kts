@@ -8,13 +8,13 @@ plugins {
 
 android {
     namespace = "com.profund.calculator"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "io.github.suarezdaniel3c.profund"
         minSdk = 24
-        targetSdk = 35
-        versionCode = 2
+        targetSdk = 36
+        versionCode = 3
         versionName = "1.1.0"
 
         vectorDrawables {
