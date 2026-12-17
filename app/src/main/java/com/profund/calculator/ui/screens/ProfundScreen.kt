@@ -137,9 +137,10 @@ fun ProfundTabContent(
             )
         }
 
-        if (state.evaluatedScaleSummaries.isNotEmpty()) {
+        if (state.evaluatedScaleSummaries.isNotEmpty() || state.appliedPluripathology != null) {
             item(key = "multidimensional_status") {
                 val alertCount = state.totalAlertCount
+                val joint = state.jointMorbimortality
                 Card(
                     colors = CardDefaults.cardColors(
                         containerColor = if (alertCount > 0) {
@@ -159,16 +160,12 @@ fun ProfundTabContent(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Escalas complementarias: ${state.evaluatedScaleSummaries.size} evaluadas",
+                                text = "${joint.globalLevel.label} (${joint.evaluatedDimensionsCount}/5 ejes)",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = if (alertCount > 0) {
-                                    "$alertCount alerta(s) clínica(s) activa(s)."
-                                } else {
-                                    "Sin alertas en escalas complementarias."
-                                },
+                                text = "Escalas: ${state.evaluatedScaleSummaries.size} · Alertas: $alertCount · Mortalidad ${joint.mortalityTier.label} / Reingreso ${joint.readmissionMorbidityTier.label}",
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
@@ -177,7 +174,7 @@ fun ProfundTabContent(
                             onClick = onGoToSummary,
                             modifier = Modifier.defaultMinSize(minHeight = 48.dp)
                         ) {
-                            Text("Ver resumen")
+                            Text("Ver cálculo")
                         }
                     }
                 }
