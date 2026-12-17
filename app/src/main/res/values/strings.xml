@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Índice PROFUND</string>
+    <string name="app_name">HIPP</string>
+    <string name="app_full_name">HIPP (Herramienta Integral del Paciente pluripatológico)</string>
 </resources>
