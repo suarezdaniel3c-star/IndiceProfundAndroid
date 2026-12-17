@@ -18,6 +18,8 @@ import com.profund.calculator.domain.EducationLevel
 import com.profund.calculator.domain.GijonArea
 import com.profund.calculator.domain.GijonCalculator
 import com.profund.calculator.domain.GijonResult
+import com.profund.calculator.domain.JointMorbimortalityCalculator
+import com.profund.calculator.domain.JointMorbimortalityResult
 import com.profund.calculator.domain.LawtonActivity
 import com.profund.calculator.domain.LawtonBrodyCalculator
 import com.profund.calculator.domain.LawtonResult
@@ -136,6 +138,24 @@ data class ProfundUiState(
 
     val totalAlertCount: Int
         get() = (if (result.isHighRiskAlert) 1 else 0) + evaluatedScaleSummaries.count { it.isAlert }
+
+    val jointMorbimortality: JointMorbimortalityResult
+        get() = JointMorbimortalityCalculator.calculate(
+            profundResult = result,
+            paliarResult = appliedPaliar,
+            charlsonResult = appliedCharlson,
+            appliedBarthelScore = appliedBarthelScore,
+            lawtonResult = appliedLawton,
+            profunctionResult = appliedProfunction,
+            cfsResult = appliedCfs,
+            pfeifferResult = appliedPfeiffer,
+            mmseResult = appliedMmse,
+            yesavageResult = appliedYesavage,
+            gijonResult = appliedGijon,
+            zaritResult = appliedZarit,
+            mnaSfResult = appliedMnaSf,
+            bradenResult = appliedBraden
+        )
 
     fun summaryFor(scaleId: ScaleId): ScaleStatusSummary? = when (scaleId) {
         ScaleId.PALIAR -> appliedPaliar?.let {
@@ -583,7 +603,8 @@ class ProfundViewModel : ViewModel() {
         val current = _uiState.value
         return MultidimensionalSummaryFormatter.formatFullClinicalSummary(
             profundResult = current.result,
-            scaleSummaries = current.evaluatedScaleSummaries
+            scaleSummaries = current.evaluatedScaleSummaries,
+            jointMorbimortality = current.jointMorbimortality
         )
     }
 
