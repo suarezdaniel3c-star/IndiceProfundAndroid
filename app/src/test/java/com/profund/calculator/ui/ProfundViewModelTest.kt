@@ -70,5 +70,22 @@ class ProfundViewModelTest {
         assertTrue(state.selectedCriteria.isEmpty())
         assertNull(state.appliedPluripathology)
         assertNull(state.appliedBarthelScore)
+        assertNull(state.appliedPaliar)
+    }
+
+    @Test
+    fun `resumen multidimensional incluye escalas aplicadas y alertas`() {
+        val vm = ProfundViewModel()
+        vm.selectSetting(CareSetting.HOSPITAL_ADMISSION)
+        vm.toggleCriterion(ProfundCriterion.ACTIVE_NEOPLASIA) // 6
+        vm.toggleCriterion(ProfundCriterion.DEMENTIA) // 3 -> total 9 (alerta)
+        vm.updateGijonArea(com.profund.calculator.domain.GijonArea.FAMILY, 5)
+        vm.updateGijonArea(com.profund.calculator.domain.GijonArea.SOCIAL_SUPPORT, 5)
+        vm.applyGijon() // 13 pts (alerta)
+
+        val summary = vm.buildFullMultidimensionalSummary()
+        assertTrue(summary.contains("Ingreso a internación"))
+        assertTrue(summary.contains("Valoración Sociofamiliar de Gijón: 13/25 pts"))
+        assertTrue(summary.contains("ALERTAS CLÍNICAS ACTIVAS"))
     }
 }
