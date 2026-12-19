@@ -1,0 +1,3 @@
+Versión 1.1.1 — HIPP:
+• Actualización de etiqueta en criterio del Índice PROFUND: «Cuidador / cuidador distinto al cónyuge» (+2 pts).
+• Mantiene las 4 modalidades asistenciales, 13 escalas complementarias y cálculo conjunto de morbimortalidad 100 % offline.
