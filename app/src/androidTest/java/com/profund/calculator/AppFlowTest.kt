@@ -121,7 +121,7 @@ class AppFlowTest {
         var focus = ""
         repeat(20) {
             focus = shell("dumpsys window").lineSequence().filter { "mCurrentFocus" in it }.joinToString()
-            if ("com.profund.calculator/" in focus) return
+            if ("${instrumentation.targetContext.packageName}/" in focus) return
             Thread.sleep(500)
         }
         throw AssertionError("Otra ventana tapa la app: $focus")
@@ -130,8 +130,13 @@ class AppFlowTest {
     /** El margen izquierdo de la lista deja ver el fondo de página: debe ser el azul de marca. */
     private fun assertPageBackground(expected: Int) {
         val app = compose.onRoot().captureToImage().asAndroidBitmap()
-        val actual = app.getPixel(4, app.height / 2)
-        assertEquals(Integer.toHexString(expected), Integer.toHexString(actual))
+        val inApp = app.getPixel(4, app.height / 2)
+        assertEquals("Fondo de la app", Integer.toHexString(expected), Integer.toHexString(inApp))
+
+        val screen = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
+            .copy(Bitmap.Config.ARGB_8888, false)
+        val onScreen = screen.getPixel(4, screen.height / 2)
+        assertEquals("Pantalla tapada o atenuada", Integer.toHexString(expected), Integer.toHexString(onScreen))
     }
 
     private fun openTab(label: String) {
