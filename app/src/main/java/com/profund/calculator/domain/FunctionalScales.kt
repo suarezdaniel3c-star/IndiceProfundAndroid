@@ -118,7 +118,7 @@ enum class ProfunctionRiskLevel(
 ) {
     LOW("Riesgo bajo (0 pts)", "~21% – 24% de deterioro funcional a 12 meses", false),
     INTERMEDIATE("Riesgo intermedio (1–3 pts)", "~30% – 34% de deterioro funcional a 12 meses", false),
-    HIGH("Riesgo alto (≥ 4 pts)", "≥ 46% de deterioro funcional (caída ≥ 20 pts Barthel) a 12 meses", true)
+    HIGH("Riesgo alto (≥ 4 pts)", "~38% – 46% de deterioro funcional (caída ≥ 20 pts Barthel) a 12 meses", true)
 }
 
 data class ProfunctionResult(

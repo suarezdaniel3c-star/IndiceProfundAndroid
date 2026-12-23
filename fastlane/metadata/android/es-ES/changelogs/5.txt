@@ -1,0 +1,6 @@
+Versión 1.2.0 — HIPP:
+• Bibliografía revisada y ampliada con estudios de 2019 a 2026, con DOI o PMID.
+• Mortalidad a 24 meses en Atención Primaria según la validación publicada de PROFUND.
+• Rango de PROFUNCTION corregido y cifras sin fuente retiradas.
+• Nuevos azules de marca en tema claro y oscuro.
+• Sin cambios en puntajes ni puntos de corte.

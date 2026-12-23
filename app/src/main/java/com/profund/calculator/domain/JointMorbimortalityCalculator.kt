@@ -94,9 +94,9 @@ object JointMorbimortalityCalculator {
         }
         if (paliarResult?.riskLevel?.isAlert == true) mortalityPoints += 3
         if (charlsonResult?.isAlert == true) mortalityPoints += 1
-        if (hasNutritionAlert) mortalityPoints += 2 // Moretti et al.: PROFUND+nutricion AUC 0.788
-        if (hasFrailtyAlert) mortalityPoints += 2   // Bruno/Flaatten IPD meta-analysis CFS >= 5
-        if (hasDepressionAlert) mortalityPoints += 1 // GDS-15 meta-analyses HR 1.32-2.27
+        if (hasNutritionAlert) mortalityPoints += 2 // Moretti et al.: PROFUND+VGS AUC 0.788
+        if (hasFrailtyAlert) mortalityPoints += 2   // Bruno 2023, metaanalisis IPD: CFS >= 5
+        if (hasDepressionAlert) mortalityPoints += 1 // GDS-15 >= 5: HR 1.20 (Li 2026); depresion en HTA: HR 1.32 (Fang 2025)
         if (PluripathologyCategory.CATEGORY_G in selectedCats) mortalityPoints += 1
 
         val mortalityTier = when {
@@ -228,10 +228,10 @@ object JointMorbimortalityCalculator {
                 add("Valoración Geriátrica Integral (VGI): revisión Cochrane (29 ECA, N=13.766) muestra mayor supervivencia en domicilio a 3–12 m (RR 1,06) y menor institucionalización.")
             }
             if (PluripathologyCategory.CATEGORY_A in selectedCats || PluripathologyCategory.CATEGORY_C in selectedCats) {
-                add("Seguimiento estructurado multidisciplinar post-alta tipo UMIPIC durante los primeros 6 meses para reducir reingresos en IC/EPOC.")
+                add("Seguimiento estructurado multidisciplinar post-alta tipo UMIPIC; en IC se asoció a menos reingresos y mortalidad a 1 año (registro RICA).")
             }
             if (hasNutritionAlert) {
-                add("Intervención nutricional precoz (VGS/MNA completa + soporte calórico-proteico): la combinación con PROFUND mejora la predicción de mortalidad (AUC 0,788).")
+                add("Intervención nutricional precoz (VGS/MNA completa + soporte calórico-proteico): combinar VGS con PROFUND mejora la predicción de mortalidad (AUC 0,788).")
             }
             if (hasBradenAlert) {
                 add("Protocolo preventivo de úlceras por presión (cambios posturales, superficies especiales y protección de piel).")
