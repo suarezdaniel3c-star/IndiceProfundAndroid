@@ -18,7 +18,19 @@ private val LightColors = lightColorScheme(
     surface = Color(0xFFF8FAFC),
     onSurface = Color(0xFF12181E),
     surfaceVariant = Color(0xFFE4ECF2),
-    onSurfaceVariant = Color(0xFF3A4854)
+    onSurfaceVariant = Color(0xFF3A4854),
+    background = Color(0xFFF8FAFC),
+    onBackground = Color(0xFF12181E),
+    secondaryContainer = Color(0xFFC9DAE8),
+    onSecondaryContainer = Color(0xFF0B1D2A),
+    surfaceContainerLow = Color(0xFFF2F6FA),
+    surfaceContainer = Color(0xFFECF1F6),
+    surfaceContainerHigh = Color(0xFFE6ECF2),
+    surfaceContainerHighest = Color(0xFFE0E7EE),
+    outline = Color(0xFF6B7A87),
+    outlineVariant = Color(0xFFC0CBD5),
+    inverseSurface = Color(0xFF27313A),
+    inverseOnSurface = Color(0xFFEDF2F7)
 )
 
 private val DarkColors = darkColorScheme(
@@ -31,7 +43,19 @@ private val DarkColors = darkColorScheme(
     surface = Color(0xFF0F1419),
     onSurface = Color(0xFFE6EDF3),
     surfaceVariant = Color(0xFF202A33),
-    onSurfaceVariant = Color(0xFFC2CFD9)
+    onSurfaceVariant = Color(0xFFC2CFD9),
+    background = Color(0xFF0F1419),
+    onBackground = Color(0xFFE6EDF3),
+    secondaryContainer = Color(0xFF33495A),
+    onSecondaryContainer = Color(0xFFD3E3F0),
+    surfaceContainerLow = Color(0xFF151C23),
+    surfaceContainer = Color(0xFF1A222A),
+    surfaceContainerHigh = Color(0xFF222C35),
+    surfaceContainerHighest = Color(0xFF2C3741),
+    outline = Color(0xFF8E9CA8),
+    outlineVariant = Color(0xFF3D4852),
+    inverseSurface = Color(0xFFE6EDF3),
+    inverseOnSurface = Color(0xFF27313A)
 )
 
 data class RiskColors(
