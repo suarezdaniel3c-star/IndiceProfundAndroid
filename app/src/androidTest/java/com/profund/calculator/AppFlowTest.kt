@@ -3,10 +3,12 @@ package com.profund.calculator
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.os.ParcelFileDescriptor
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -15,6 +17,7 @@ import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ActivityScenario
@@ -58,6 +61,7 @@ class AppFlowTest {
                 assertEquals(dark, night == Configuration.UI_MODE_NIGHT_YES)
             }
 
+            assertAppHasFocus()
             assertScore(0)
             screenshot("$theme-1-profund-inicial")
             assertPageBackground(if (dark) 0xFF0F1419.toInt() else 0xFFF8FAFC.toInt())
@@ -112,11 +116,21 @@ class AppFlowTest {
         compose.onNode(score).assertIsDisplayed()
     }
 
+    /** Falla, diciendo cuál es, si otra ventana (p. ej. un aviso del sistema) tapa la app. */
+    private fun assertAppHasFocus() {
+        var focus = ""
+        repeat(20) {
+            focus = shell("dumpsys window").lineSequence().filter { "mCurrentFocus" in it }.joinToString()
+            if ("com.profund.calculator/" in focus) return
+            Thread.sleep(500)
+        }
+        throw AssertionError("Otra ventana tapa la app: $focus")
+    }
+
     /** El margen izquierdo de la lista deja ver el fondo de página: debe ser el azul de marca. */
     private fun assertPageBackground(expected: Int) {
-        val screen = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
-            .copy(Bitmap.Config.ARGB_8888, false)
-        val actual = screen.getPixel(4, screen.height / 2)
+        val app = compose.onRoot().captureToImage().asAndroidBitmap()
+        val actual = app.getPixel(4, app.height / 2)
         assertEquals(Integer.toHexString(expected), Integer.toHexString(actual))
     }
 
@@ -139,9 +153,9 @@ class AppFlowTest {
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    private fun shell(command: String) {
+    private fun shell(command: String): String {
         val output = instrumentation.uiAutomation.executeShellCommand(command)
-        ParcelFileDescriptor.AutoCloseInputStream(output).use { it.readBytes() }
+        return ParcelFileDescriptor.AutoCloseInputStream(output).use { it.readBytes().decodeToString() }
     }
 
     private companion object {

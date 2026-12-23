@@ -148,7 +148,11 @@ jobs:
           target: google_apis
           profile: pixel_6
           disable-animations: true
-          script: gradle connectedDebugAndroidTest
+          # Los avisos de error del propio emulador (p. ej. System UI) taparían la app
+          script: |
+            adb shell dumpsys window | grep mCurrentFocus || true
+            adb shell settings put global hide_error_dialogs 1
+            gradle connectedDebugAndroidTest
 
       - name: Subir capturas y reporte del emulador
         if: always()
