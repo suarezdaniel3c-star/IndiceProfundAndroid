@@ -71,7 +71,7 @@ enum class PluripathologyCategory(
         ),
         cohortPrevalence = "Prevalencia ~36%–40% en cohortes PROFUND",
         morbidityProfile = "Fuerte predictor de deterioro funcional a 12 meses (PROFUNCTION), delirium, neumonía aspirativa, UPP e institucionalización.",
-        mortalityProfile = "Demencia (OR ~1,89; +3 pts) y delirium (+3 pts) o Barthel < 60 (+4 pts) elevan notablemente la mortalidad a 1 año.",
+        mortalityProfile = "Demencia (+3 pts) y delirium (+3 pts) o Barthel < 60 (+4 pts) elevan notablemente la mortalidad a 1 año.",
         recommendedAction = "Valoración geriátrica integral, evaluación de sobrecarga del cuidador (Zarit) y prevención de UPP (Braden).",
         morbidityWeight = 2
     ),
