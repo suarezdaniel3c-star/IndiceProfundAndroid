@@ -169,7 +169,7 @@ class AppFlowTest {
             "Demencia",
             "Delirium en el último ingreso",
             "Hemoglobina menor a 10 g/dL",
-            "Sin cuidador o cuidador distinto al cónyuge"
+            "Cuidador / cuidador distinto al cónyuge"
         )
         val PALIAR_ITEMS = listOf("Edad ≥ 85 años", "Disnea NYHA IV o mMRC 4", "Anorexia")
     }
