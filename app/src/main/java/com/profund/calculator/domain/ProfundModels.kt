@@ -119,7 +119,7 @@ enum class ProfundCriterion(
         clinicalDefinition = "Dependencia funcional basal moderada-severa o total (puntaje de 0 a 55 sobre 100) evaluada idealmente 2 semanas antes del cuadro agudo o en situación clínica estable. Puedes calcularlo desde el botón integrado."
     ),
     NO_CAREGIVER_OR_NON_SPOUSE(
-        title = "Cuidador / cuidador distinto al cónyuge",
+        title = "Sin cuidador o cuidador distinto al cónyuge",
         dimension = "Sociofamiliar",
         points = 2,
         clinicalDefinition = "El paciente carece de cuidador principal identificado o el cuidador principal no es su cónyuge/pareja (por ejemplo: hijos, otros familiares, cuidador contratado o residencia)."
