@@ -36,6 +36,7 @@ enum class RiskLevel(
     val label: String,
     val scoreRangeLabel: String,
     val hospitalOneYearMortality: String,
+    /** Mortalidad observada; el estudio agrupa ≥ 7 pts en un solo estrato (doi:10.1016/S0212-6567(14)70064-2). */
     val primaryCareTwoYearMortality: String,
     val clinicalGuidance: String
 ) {
@@ -43,28 +44,28 @@ enum class RiskLevel(
         label = "Riesgo bajo",
         scoreRangeLabel = "0–2 pts",
         hospitalOneYearMortality = "12,1% – 14,6%",
-        primaryCareTwoYearMortality = "8,5% – 11,0%",
+        primaryCareTwoYearMortality = "16,7%",
         clinicalGuidance = "Seguimiento habitual, optimización de enfermedades crónicas y prevención del deterioro funcional."
     ),
     LOW_INTERMEDIATE(
         label = "Riesgo bajo–intermedio",
         scoreRangeLabel = "3–6 pts",
         hospitalOneYearMortality = "21,5% – 31,5%",
-        primaryCareTwoYearMortality = "18,0% – 21,6%",
+        primaryCareTwoYearMortality = "19,5%",
         clinicalGuidance = "Reforzar plan de cuidados compartidos, conciliación terapéutica y monitoreo de reingresos."
     ),
     INTERMEDIATE_HIGH(
         label = "Riesgo intermedio–alto",
         scoreRangeLabel = "7–10 pts",
         hospitalOneYearMortality = "45,0% – 50,0%",
-        primaryCareTwoYearMortality = "26,8% – 29,5%",
+        primaryCareTwoYearMortality = "36% en el grupo de ≥ 7 pts",
         clinicalGuidance = "Priorizar valoración geriátrica/integral, soporte al cuidador y revisión de objetivos terapéuticos."
     ),
     HIGH(
         label = "Riesgo alto",
         scoreRangeLabel = "11–30 pts",
         hospitalOneYearMortality = "61,3% – 68,0%",
-        primaryCareTwoYearMortality = "41,8% – 43,7%",
+        primaryCareTwoYearMortality = "36% en el grupo de ≥ 7 pts",
         clinicalGuidance = "Considerar enfoque paliativo, planificación anticipada de cuidados y desprescripción razonada."
     )
 }
@@ -180,7 +181,7 @@ object ProfundEvidence {
             scaleOrDomain = "Índice PROFUND (Bernabeu-Wittel et al.)",
             studyTypeBadge = "Cohorte de derivación/validación (33 hospitales, N=1.632) y validaciones externas 2014–2026",
             outcome = "Mortalidad a 30 y 90 días, 1, 2 y 4 años en pluripatológicos",
-            metricsSummary = "12 meses: AUC 0,77 (derivación) y 0,70 (validación) vs Charlson 0,59. Tras el alta: AUC 0,74 a 30 días y 0,73 a 90 días. 4 años: AUC 0,71 (IC 95%: 0,67–0,77). Atención Primaria a 2 años: AUC 0,62. Rinde peor en Geriatría (C 0,55) que en Medicina Interna (C 0,73). Cohorte 2026: AUC 0,76 en hospitalizados y 0,71 en ambulatorios, con sobreestimación del riesgo absoluto, sobre todo en ambulatorios.",
+            metricsSummary = "12 meses: AUC 0,77 (derivación) y 0,70 (validación) vs Charlson 0,59. Tras el alta: AUC 0,74 a 30 días y 0,73 a 90 días. 4 años: AUC 0,71 (IC 95%: 0,67–0,77). Atención Primaria a 2 años (N=446): AUC 0,62; mortalidad observada 16,7% (0–2 pts), 19,5% (3–6) y 36% (≥ 7). Rinde peor en Geriatría (C 0,55) que en Medicina Interna (C 0,73). Cohorte 2026: AUC 0,76 en hospitalizados y 0,71 en ambulatorios, con sobreestimación del riesgo absoluto, sobre todo en ambulatorios.",
             citation = "Bernabeu-Wittel M, et al. 2011 (doi:10.1016/j.ejim.2010.11.012) y 2016 (doi:10.1016/j.ejim.2016.07.022); Bohórquez Colombo P, et al. 2014 (doi:10.1016/S0212-6567(14)70064-2); Díez-Manglano J, et al. 2015 (doi:10.1007/s11739-015-1252-2); Martín-Escalante MD, et al. 2019 (doi:10.1093/qjmed/hcz179); Martins J, et al. 2026 (doi:10.3390/jcm15114040)."
         ),
         OutcomeEvidenceItem(

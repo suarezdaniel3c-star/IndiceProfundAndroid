@@ -63,7 +63,10 @@ class ProfundCalculatorTest {
 
         assertEquals(RiskLevel.INTERMEDIATE_HIGH, hospital.riskLevel)
         assertEquals("45,0% – 50,0%", hospital.estimatedMortality)
-        assertEquals("26,8% – 29,5%", primary.estimatedMortality)
+        assertEquals("36% en el grupo de ≥ 7 pts", primary.estimatedMortality)
+        assertEquals("16,7%", RiskLevel.LOW.primaryCareTwoYearMortality)
+        assertEquals("19,5%", RiskLevel.LOW_INTERMEDIATE.primaryCareTwoYearMortality)
+        assertEquals("36% en el grupo de ≥ 7 pts", RiskLevel.HIGH.primaryCareTwoYearMortality)
     }
 
     @Test
