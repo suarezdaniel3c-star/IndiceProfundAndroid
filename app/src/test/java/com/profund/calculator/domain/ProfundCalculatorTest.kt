@@ -83,6 +83,6 @@ class ProfundCalculatorTest {
         assertTrue(summary.contains("Atención Primaria"))
         assertTrue(summary.contains("sobreestimar la mortalidad observada"))
         assertFalse(summary.contains("DNI"))
-        assertEquals("Sin cuidador o cuidador distinto al cónyuge", ProfundCriterion.NO_CAREGIVER_OR_NON_SPOUSE.title)
+        assertEquals("Cuidador / cuidador distinto al cónyuge", ProfundCriterion.NO_CAREGIVER_OR_NON_SPOUSE.title)
     }
 }
