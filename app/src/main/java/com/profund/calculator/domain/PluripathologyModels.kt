@@ -19,8 +19,8 @@ enum class PluripathologyCategory(
         ),
         cohortPrevalence = "Prevalencia ~77%–79% en cohortes PROFUND",
         morbidityProfile = "Principal motor de reingresos hospitalarios precoces y visitas a urgencias por descompensación de IC.",
-        mortalityProfile = "Alto riesgo a 1 año si PROFUND > 7 (HR 1,84–2,26 en PROFUND-IC) o disnea NYHA III–IV (+3 pts).",
-        recommendedAction = "Seguimiento estructurado multidisciplinar (modelo UMIPIC) en los primeros 6 meses post-alta.",
+        mortalityProfile = "Mayor mortalidad a 1 año con PROFUND > 11 (HR 1,84 en el registro RICA) o disnea NYHA III–IV (+3 pts).",
+        recommendedAction = "Seguimiento estructurado multidisciplinar (modelo UMIPIC) tras el alta; en IC redujo reingresos y mortalidad a 1 año.",
         morbidityWeight = 2
     ),
     CATEGORY_B(

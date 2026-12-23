@@ -20,6 +20,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.profund.calculator.domain.ProfundEvidence
 import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -59,6 +60,7 @@ class AppFlowTest {
 
             assertScore(0)
             screenshot("$theme-1-profund-inicial")
+            assertPageBackground(if (dark) 0xFF0F1419.toInt() else 0xFFF8FAFC.toInt())
 
             // Viñeta 3 de docs/MARS_ACCESSIBILITY_MATRIX.md: 6 + 3 + 3 + 3 + 2 = 17 puntos
             VIGNETTE_3.forEach { title ->
@@ -91,6 +93,12 @@ class AppFlowTest {
             openTab("Evidencia")
             compose.onNode(hasText("HIPP — Evidencia y Guía por Escenario")).assertIsDisplayed()
             screenshot("$theme-7-evidencia")
+            // Los títulos de la bibliografía son claves de la lista: se recorren todos en pantalla
+            ProfundEvidence.references.forEach { reference ->
+                scrollTo(hasText(reference.title))
+                compose.onNode(hasText(reference.title)).assertIsDisplayed()
+            }
+            screenshot("$theme-8-bibliografia")
 
             compose.onNode(hasContentDescription("Reiniciar valoración")).performClick()
             openTab("PROFUND")
@@ -102,6 +110,14 @@ class AppFlowTest {
         val score = hasContentDescription("Puntaje PROFUND: $points de 30 puntos", substring = true)
         scrollTo(score)
         compose.onNode(score).assertIsDisplayed()
+    }
+
+    /** El margen izquierdo de la lista deja ver el fondo de página: debe ser el azul de marca. */
+    private fun assertPageBackground(expected: Int) {
+        val screen = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
+            .copy(Bitmap.Config.ARGB_8888, false)
+        val actual = screen.getPixel(4, screen.height / 2)
+        assertEquals(Integer.toHexString(expected), Integer.toHexString(actual))
     }
 
     private fun openTab(label: String) {

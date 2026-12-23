@@ -166,6 +166,11 @@ fun EvidenceScreen(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.semantics { heading() }
             )
+            Text(
+                text = "Citas comprobadas en ${ProfundEvidence.LAST_REVIEWED}.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
 
         items(ProfundEvidence.references, key = { it.title }) { ref ->
